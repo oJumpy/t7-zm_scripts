@@ -914,15 +914,25 @@ function function_b35b6cb3(State)
 	Namespace: zm_zod_quest
 	Checksum: 0x6D0622B1
 	Offset: 0x44A8
-	Size: 0x11D
+	Size: 0x11E
 	Parameters: 1
-	Flags: None
+	Flags: Linked
 */
-function set_key_availability()
+function set_key_availability(b_is_available)
 {
-System.ArgumentException: Expecting While Loop At FirstArrayKey
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁮‍‏‫‏⁫⁪‏⁬‪‬​‏⁯⁭‪‎​‮⁪‭‭⁭‮‪‍‬‪‍‍⁫‎⁪⁬‍‍‪‪​⁪‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level clientfield::set("quest_key", b_is_available);
+	foreach(o_defend_area in level.a_o_defend_areas)
+	{
+		thread [[ o_defend_area ]]->set_availability(b_is_available);
+	}
+	if(b_is_available)
+	{
+		players = level.players;
+		for(i = 0; i < players.size; i++)
+		{
+			players[i] clientfield::set_to_player("used_quest_key", 0);
+		}
+	}
 }
 
 /*

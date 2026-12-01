@@ -667,17 +667,44 @@ function quadrotor_teleport_to_nearest_node()
 	Namespace: zm_ai_quadrotor
 	Checksum: 0xA00208FC
 	Offset: 0x2200
-	Size: 0x23F
+	Size: 0x240
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function quadrotor_damage()
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	self endon(#"crash_done");
+	while(isdefined(self))
+	{
+		self waittill(#"damage", damage, $_, dir, point, type);
+		if(isdefined(self.off))
+		{
+			continue;
+		}
+		if(type == "MOD_EXPLOSIVE" || type == "MOD_GRENADE_SPLASH" || type == "MOD_PROJECTILE_SPLASH")
+		{
+			self setvehvelocity(self.velocity + (vectornormalize(dir) * 300));
+			ang_vel = self getangularvelocity();
+			ang_vel = ang_vel + (randomfloatrange(-300, 300), randomfloatrange(-300, 300), randomfloatrange(-300, 300));
+			self setangularvelocity(ang_vel);
+		}
+		else
+		{
+			ang_vel = self getangularvelocity();
+			yaw_vel = randomfloatrange(-320, 320);
+			if(yaw_vel < 0)
+			{
+				yaw_vel = yaw_vel - 150;
+			}
+			else
+			{
+				yaw_vel = yaw_vel + 150;
+			}
+			ang_vel = ang_vel + (randomfloatrange(-150, 150), yaw_vel, randomfloatrange(-150, 150));
+			self setangularvelocity(ang_vel);
+		}
+		wait(0.3);
+	}
 }
 
 /*

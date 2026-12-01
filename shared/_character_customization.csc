@@ -659,18 +659,37 @@ function set_helmet_color(data_struct, colorSlot, colorIndex)
 	Namespace: character_customization
 	Checksum: 0xA763D5BC
 	Offset: 0x2F50
-	Size: 0x303
+	Size: 0x304
 	Parameters: 3
-	Flags: None
+	Flags: Linked
 */
-function update()
+function update(localclientnum, data_struct, params)
 {
-System.Exception: Unexpected non-stack operation within jump expression
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‪⁮⁮‪‪‭‎‎‍⁪⁪⁭⁮‎⁪​‎‎⁪‏⁭‪⁬⁫‏‍​‎‬‏‏​​⁫‫⁫‭‎‭⁯‮(ScriptOp )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.​‮‍‬⁯⁭‍⁫‌‭‎⁫‪⁮‏‏⁯⁫‏‏‮⁫⁪‫‪⁪⁭⁯‮⁯‭⁯‫⁯‎‏‍‌⁫‪‮(ScriptOp , ⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‬‪‎⁭⁭⁮‎⁮⁭⁯‭‍⁯⁯⁪⁬‪‎⁪⁮‎⁭‬‪​‍‭⁪‮‪​‮‪⁯‪⁮⁬‪‮‏‮(Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‫⁯⁪​‍⁭​⁫‫⁯‮​‍‬‮‌‪‪‎‫⁫‎‭‫⁪‫⁪⁬‪‍⁮‏‌⁪​‎‎⁯‮‭‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	data_struct.charactermodel setbodyrenderoptions(data_struct.mode_render_options, data_struct.body_render_options, data_struct.helmet_render_options, data_struct.head_render_options);
+	helmet_model = "tag_origin";
+	show_helmet = data_struct.show_helmets && (!isdefined(params) || (!(isdefined(params.hide_helmet) && params.hide_helmet)));
+	if(show_helmet)
+	{
+		helmet_model = data_struct.helmetmodel;
+	}
+	update_model_attachment(localclientnum, data_struct, helmet_model, "helmet", undefined, undefined, 1);
+	head_model = data_struct.headmodel;
+	if(show_helmet && isdefined(params) && getcharacterhelmethideshead(data_struct.characterindex, data_struct.helmetindex, (isdefined(params.sessionmode) ? params.sessionmode : data_struct.charactermode)))
+	{
+		/#
+			assert(helmet_model != "");
+		#/
+		head_model = "tag_origin";
+	}
+	update_model_attachment(localclientnum, data_struct, head_model, "head", undefined, undefined, 1);
+	changed = update_character_animation_and_attachments(localclientnum, data_struct, params);
+	data_struct.charactermodel.bodymodel = data_struct.bodymodel;
+	data_struct.charactermodel.helmetmodel = data_struct.helmetmodel;
+	data_struct.charactermodel.moderenderoptions = data_struct.mode_render_options;
+	data_struct.charactermodel.bodyrenderoptions = data_struct.body_render_options;
+	data_struct.charactermodel.helmetrenderoptions = data_struct.helmet_render_options;
+	data_struct.charactermodel.headrenderoptions = data_struct.head_render_options;
+	return changed;
 }
 
 /*

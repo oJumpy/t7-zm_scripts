@@ -1708,17 +1708,61 @@ function function_607249fd()
 	Namespace: zm_genesis_arena
 	Checksum: 0xBC7FB652
 	Offset: 0x6AA0
-	Size: 0x38B
+	Size: 0x38C
 	Parameters: 4
-	Flags: None
+	Flags: Linked
 */
-function arena_challenge_light()
+function arena_challenge_light(var_87c8152d, var_eadfbdd4 = 0, var_e78a4f30 = 0, var_47a4362c = 0)
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level thread function_b6ddba23(var_87c8152d);
+	if(var_e78a4f30 == 0)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 3;
+	}
+	if(var_47a4362c == 1)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 2;
+	}
+	players = level.activeplayers;
+	foreach(player in players)
+	{
+		if([[ level.var_d90687be ]]->function_2a75673(player))
+		{
+			player thread function_d41481d2();
+		}
+	}
+	exploder::exploder("lgt_darkarena_nuetral");
+	exploder::exploder("lgt_darkarena_light_quest");
+	for(x = 1; x < 4; x++)
+	{
+		for(y = 0; y < 5; y++)
+		{
+			var_495730fe = function_7d8f4dd0(x, y);
+			var_495730fe.b_protect = 0;
+			var_495730fe.n_x = x;
+			var_495730fe.n_y = y;
+		}
+	}
+	level clientfield::set("light_challenge_floor", 1);
+	level thread function_df89e25c();
+	players = level.activeplayers;
+	foreach(player in players)
+	{
+		if([[ level.var_d90687be ]]->function_2a75673(player))
+		{
+			player thread function_e883aed0();
+		}
+	}
+	if(var_e78a4f30 == 0)
+	{
+		wait(3);
+		thread [[ level.var_d90687be ]]->function_a1c7821d(0);
+		thread [[ level.var_d90687be ]]->arena_margwa_spawning(var_87c8152d);
+	}
 }
 
 /*
@@ -1982,17 +2026,40 @@ function function_8a121ebd(n_x, n_y)
 	Namespace: zm_genesis_arena
 	Checksum: 0xF99E2F3F
 	Offset: 0x7850
-	Size: 0x207
+	Size: 0x208
 	Parameters: 4
-	Flags: None
+	Flags: Linked
 */
-function arena_challenge_shadow()
+function arena_challenge_shadow(var_87c8152d, var_eadfbdd4 = 0, var_e78a4f30 = 0, var_47a4362c = 0)
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level thread function_b6ddba23(var_87c8152d);
+	if(var_e78a4f30 == 0)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 3;
+	}
+	if(var_47a4362c == 1)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 2;
+	}
+	exploder::exploder("lgt_darkarena_nuetral");
+	exploder::exploder("lgt_darkarena_shadowquest");
+	level thread function_80340a8d(0, 16);
+	level thread function_80340a8d(4, 16);
+	level thread function_80340a8d(8, 16);
+	level thread function_80340a8d(12, 16);
+	for(i = 0; i < 4; i++)
+	{
+		level thread function_27c3331e(i);
+	}
+	if(var_e78a4f30 == 0)
+	{
+		thread [[ level.var_d90687be ]]->function_a1c7821d(0);
+		thread [[ level.var_d90687be ]]->arena_margwa_spawning(var_87c8152d);
+	}
 }
 
 /*
@@ -2367,15 +2434,174 @@ function function_c5938cab(b_on)
 	Namespace: zm_genesis_arena
 	Checksum: 0xCD0EE085
 	Offset: 0x89A8
-	Size: 0x78B
+	Size: 0x78C
 	Parameters: 3
-	Flags: None
+	Flags: Linked
 */
-function function_e462dab8()
+function function_e462dab8(b_on, var_98176bbc, var_8a2d164 = 10)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	thread [[ level.var_d90687be ]]->function_15c5e1();
+	function_1df8c24(b_on, var_98176bbc);
+	var_d4a18b68 = [];
+	if(!isdefined(var_d4a18b68))
+	{
+		var_d4a18b68 = [];
+	}
+	else if(!isarray(var_d4a18b68))
+	{
+		var_d4a18b68 = array(var_d4a18b68);
+	}
+	var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_pillar";
+	switch(var_98176bbc)
+	{
+		case 0:
+		{
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_front";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_front_left";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_front_right";
+			break;
+		}
+		case 1:
+		{
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_back";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_back_left";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_back_right";
+			break;
+		}
+		case 2:
+		{
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_left";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_front_left";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_back_left";
+			break;
+		}
+		case 3:
+		{
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_right";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_front_right";
+			if(!isdefined(var_d4a18b68))
+			{
+				var_d4a18b68 = [];
+			}
+			else if(!isarray(var_d4a18b68))
+			{
+				var_d4a18b68 = array(var_d4a18b68);
+			}
+			var_d4a18b68[var_d4a18b68.size] = "arena_scripted_zombie_back_right";
+			break;
+		}
+	}
+	var_f7894032 = [];
+	foreach(var_5704a921 in var_d4a18b68)
+	{
+		var_a5b51858 = struct::get_array(var_5704a921, "script_noteworthy");
+		foreach(s_spawner in var_a5b51858)
+		{
+			if(!isdefined(var_f7894032))
+			{
+				var_f7894032 = [];
+			}
+			else if(!isarray(var_f7894032))
+			{
+				var_f7894032 = array(var_f7894032);
+			}
+			var_f7894032[var_f7894032.size] = s_spawner;
+		}
+	}
+	foreach(var_ed54bf23 in var_f7894032)
+	{
+		var_ed54bf23.var_4ef230e4 = 1;
+	}
+	wait(10);
+	function_1df8c24(0, var_98176bbc);
 }
 
 /*
@@ -2410,17 +2636,35 @@ function function_1df8c24(b_on, var_98176bbc)
 	Namespace: zm_genesis_arena
 	Checksum: 0x62996EED
 	Offset: 0x9268
-	Size: 0x187
+	Size: 0x188
 	Parameters: 4
-	Flags: None
+	Flags: Linked
 */
-function arena_challenge_fire()
+function arena_challenge_fire(var_87c8152d, var_eadfbdd4 = 0, var_e78a4f30 = 0, var_47a4362c = 0)
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level thread function_b6ddba23(var_87c8152d);
+	if(var_e78a4f30 == 0)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 3;
+	}
+	if(var_47a4362c == 1)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 2;
+	}
+	exploder::exploder("lgt_darkarena_nuetral");
+	exploder::exploder("lgt_darkarena_firequest");
+	level thread function_e499e553();
+	level thread function_82a0458d();
+	level thread function_e06bfc41();
+	if(var_e78a4f30 == 0)
+	{
+		thread [[ level.var_d90687be ]]->function_a1c7821d(1);
+		thread [[ level.var_d90687be ]]->arena_margwa_spawning(var_87c8152d);
+	}
 }
 
 /*
@@ -2674,17 +2918,26 @@ function function_e499e553()
 	Namespace: zm_genesis_arena
 	Checksum: 0x4CEC685D
 	Offset: 0xA0A8
-	Size: 0x117
+	Size: 0x118
 	Parameters: 2
-	Flags: None
+	Flags: Linked
 */
-function function_56b687ac()
+function function_56b687ac(var_e78a4f30 = 0, var_47a4362c = 0)
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level.var_fe2fb4b9 = -1;
+	level thread function_3dbace38();
+	level notify(#"arena_challenge_ended");
+	level notify(#"fire_challenge_ended");
+	exploder::stop_exploder("lgt_darkarena_nuetral");
+	exploder::stop_exploder("lgt_darkarena_firequest");
+	for(i = 0; i < 8; i++)
+	{
+		level thread function_e462dab8(0, i);
+	}
+	if(!level flag::get("final_boss_started"))
+	{
+		thread [[ level.var_d90687be ]]->function_15c5e1();
+	}
 }
 
 /*
@@ -2710,17 +2963,36 @@ function function_33b2cd3e(player)
 	Namespace: zm_genesis_arena
 	Checksum: 0xA1CD77D3
 	Offset: 0xA248
-	Size: 0x18B
+	Size: 0x18C
 	Parameters: 4
-	Flags: None
+	Flags: Linked
 */
-function arena_challenge_electricity()
+function arena_challenge_electricity(var_87c8152d, var_eadfbdd4 = 0, var_e78a4f30 = 0, var_47a4362c = 0)
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level thread function_b6ddba23(var_87c8152d);
+	if(var_e78a4f30 == 0)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 3;
+	}
+	if(var_47a4362c == 1)
+	{
+		level.var_beccbadb = 0;
+		level.var_de72c885 = 0;
+		level.var_c4133b63 = 2;
+	}
+	level.var_867977f0 = [];
+	level thread function_c0d6adb6();
+	level thread function_e2a11bad();
+	level thread function_ffce63a9();
+	exploder::exploder("lgt_darkarena_nuetral");
+	exploder::exploder("lgt_darkarena_electric_quest");
+	if(var_e78a4f30 == 0)
+	{
+		thread [[ level.var_d90687be ]]->function_a1c7821d(0);
+		thread [[ level.var_d90687be ]]->arena_margwa_spawning(var_87c8152d);
+	}
 }
 
 /*
@@ -3537,15 +3809,52 @@ function function_77127ffa(var_87c8152d)
 	Namespace: zm_genesis_arena
 	Checksum: 0x115EC09E
 	Offset: 0xC050
-	Size: 0x283
+	Size: 0x284
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function arena_challenge_end()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	if(level flag::get("boss_fight"))
+	{
+		return;
+	}
+	var_87c8152d = level clientfield::get("circle_challenge_identity");
+	level notify(#"arena_challenge_ended");
+	thread [[ level.var_d90687be ]]->function_b4aac082();
+	if(level flag::get("custom_challenge"))
+	{
+		function_c5938cab(0);
+		level flag::clear("custom_challenge");
+	}
+	else
+	{
+		func_cleanup = level.var_5afa678d[var_87c8152d];
+		level thread [[func_cleanup]]();
+	}
+	/#
+		iprintlnbold("");
+	#/
+	level flag::set("arena_challenge_complete_" + var_87c8152d);
+	if(level flag::get("devgui_end_challenge"))
+	{
+		/#
+			iprintlnbold("");
+		#/
+		level clientfield::set("arena_state", 1);
+		level clientfield::set("circle_state", 4);
+		wait(3);
+		level clientfield::set("circle_state", 2);
+		thread [[ level.var_d90687be ]]->function_32374471();
+		level flag::clear("devgui_end_challenge");
+	}
+	else if(!level flag::get("final_boss_defeated"))
+	{
+		wait(7);
+		level clientfield::set("arena_state", 3);
+		thread [[ level.var_d90687be ]]->function_32374471();
+		level util::waittill_any("arena_picked_up_reward", "arena_shutdown_thread");
+	}
 }
 
 /*
@@ -3553,15 +3862,23 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_genesis_arena
 	Checksum: 0xB254C38C
 	Offset: 0xC2E0
-	Size: 0xE3
+	Size: 0xE4
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_ae8e44d6()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level.var_eb7b7914 = 0;
+	level.var_a0135c54 = 6;
+	level notify(#"hash_f115a4c8");
+	level clientfield::set("arena_state", 4);
+	level clientfield::set("circle_state", 0);
+	level clientfield::set("summoning_key_pickup", 1);
+	wait(5);
+	level thread function_ac440107();
+	level flag::wait_till("book_runes_success");
+	level notify(#"arena_challenge_ended");
+	thread [[ level.var_d90687be ]]->function_b4aac082();
 }
 
 /*
@@ -3569,17 +3886,22 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_genesis_arena
 	Checksum: 0x9BE1B2D6
 	Offset: 0xC3D0
-	Size: 0xB9
+	Size: 0xBA
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_ac440107()
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level endon(#"book_runes_success");
+	while(!level flag::get("book_runes_success"))
+	{
+		level flag::wait_till("arena_occupied_by_player");
+		thread [[ level.var_d90687be ]]->function_a1c7821d(0, 10);
+		level thread function_d9624751();
+		level flag::wait_till_clear("arena_occupied_by_player");
+		level notify(#"hash_d9624751");
+		level notify(#"hash_6d73b616");
+	}
 }
 
 /*
@@ -3639,17 +3961,70 @@ function function_b1b0d2b0()
 	Namespace: zm_genesis_arena
 	Checksum: 0x65090709
 	Offset: 0xC610
-	Size: 0x479
+	Size: 0x47A
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_655271b9()
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level notify(#"hash_f115a4c8");
+	var_6400c095 = array(6, 8, 10, 12);
+	var_3e836e2f = array(4, 5, 6, 8);
+	level.var_beccbadb = 0;
+	level.var_c4133b63 = 2;
+	level.var_de72c885 = 0;
+	level.var_a0135c54 = var_3e836e2f[0];
+	level.var_435967f3 = 0;
+	level.var_e10b491b = 1;
+	level.var_359cfe42 = 0;
+	level.var_b9b689ce = 3;
+	level.var_8e402c12 = var_6400c095[0];
+	var_c6fda37e = struct::get_array("dark_arena_teleport_hijack", "targetname");
+	for(i = 0; i < level.activeplayers.size; i++)
+	{
+		level.activeplayers[i] thread function_56668973(var_c6fda37e[i]);
+	}
+	level thread zm_genesis_sound::function_936d084f();
+	level thread function_7719ec7(4);
+	wait(4);
+	level flag::set("boss_rush_phase_1");
+	level notify(#"hash_f115a4c8");
+	level thread function_389f8efe();
+	for(i = 0; i < level.var_6000c357.size; i++)
+	{
+		clientfield::set("summoning_key_charge_state", i);
+		level flag::set("arena_vanilla_zombie_override");
+		if(i > 0)
+		{
+			level thread function_7719ec7(15);
+			wait(15);
+		}
+		level thread function_7b82ff07(6);
+		n_element_index = level.var_6000c357[i];
+		level.var_8e402c12 = var_6400c095[i];
+		level.var_a0135c54 = var_3e836e2f[i];
+		level clientfield::set("circle_challenge_identity", n_element_index);
+		level clientfield::set("arena_state", 2);
+		level clientfield::set("circle_state", 3);
+		level flag::clear("arena_vanilla_zombie_override");
+		func_challenge = level.var_43e34f20[n_element_index];
+		level thread [[func_challenge]](n_element_index, 0, 0, 1);
+		level thread function_d9624751();
+		level waittill(#"hash_e59686ee");
+		playsoundatposition("zmb_bossrush_round_over", (0, 0, 0));
+		thread [[ level.var_d90687be ]]->function_b4aac082();
+		level thread function_7b82ff07(6);
+	}
+	wait(1);
+	thread [[ level.var_d90687be ]]->function_b4aac082();
+	level thread zm_genesis_sound::function_d73dcf42();
+	wait(3);
+	playsoundatposition("zmb_main_completion_big", (0, 0, 0));
+	/#
+		iprintlnbold("");
+	#/
+	level flag::clear("boss_rush_phase_1");
+	level notify(#"hash_7af29ab");
 }
 
 /*
@@ -4135,15 +4510,72 @@ function function_1aa64a8(e_triggerer)
 	Namespace: zm_genesis_arena
 	Checksum: 0x40D605F7
 	Offset: 0xDD58
-	Size: 0x4B3
+	Size: 0x4B4
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_386f30f4()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	if(level flag::get("final_boss_started"))
+	{
+		return;
+	}
+	level thread zm_genesis_vo::function_5f2a1c13();
+	level flag::set("book_runes_success");
+	level flag::set("final_boss_started");
+	level thread zm_genesis_sound::function_e9341208();
+	level notify(#"hash_b7da93ea");
+	level notify(#"hash_f115a4c8");
+	level notify(#"hash_fa713eaf");
+	level clientfield::set("arena_state", 4);
+	level clientfield::set("circle_state", 0);
+	level clientfield::set("sophia_state", 1);
+	level.var_beccbadb = 0;
+	level.var_de72c885 = 0;
+	level.var_c4133b63 = 2;
+	level.var_42ec150d = 1;
+	level.var_435967f3 = 0;
+	level.var_278e37cd = 0;
+	level.var_e10b491b = 2;
+	level.var_2fe260b8 = 1;
+	level.var_eb7b7914 = 0;
+	level.var_a0135c54 = 4;
+	level.var_359cfe42 = 0;
+	level.var_b9b689ce = 3;
+	level.var_338630d6 = 0;
+	level.var_dba75e2a = 6;
+	level.var_68377af0 = [];
+	for(i = 0; i <= 12; i++)
+	{
+		level.var_d7e8c63e[i] = struct::get("boss_shadowman_4_" + i, "targetname");
+	}
+	for(i = 0; i < 12; i++)
+	{
+		n_index = randomint(12);
+		s_temp = level.var_d7e8c63e[n_index];
+		level.var_d7e8c63e[n_index] = level.var_d7e8c63e[i];
+		level.var_d7e8c63e[i] = s_temp;
+	}
+	if(!isdefined(level.a_mdl_shadowman))
+	{
+		level.a_mdl_shadowman = [];
+	}
+	s_loc = struct::get("boss_shadowman_4");
+	level.var_5b08e991 = util::spawn_model("c_zom_dlc4_shadowman_fb", s_loc.origin, s_loc.angles);
+	level.var_5b08e991 useanimtree($zm_genesis);
+	level.var_5b08e991 clientfield::set("shadowman_fx", 1);
+	level.var_5b08e991 playsound("zmb_shadowman_tele_in");
+	level.var_5b08e991.health = 1000000;
+	level.var_5b08e991 thread animation::play("ai_zm_dlc4_shadowman_idle");
+	level.var_5b08e991 setcandamage(1);
+	level.var_5b08e991 clientfield::set("boss_clone_fx", 2);
+	level.var_5b08e991 thread function_47c38473();
+	function_a295f22c();
+	level thread function_fcac048f();
+	level thread function_444d6737();
+	thread [[ level.var_d90687be ]]->function_a1c7821d(0);
+	level thread function_5c0b3137();
+	level thread function_f71c240d();
 }
 
 /*
@@ -4218,15 +4650,19 @@ function final_boss_shadowman_attack_thread()
 	Namespace: zm_genesis_arena
 	Checksum: 0xD234F6A8
 	Offset: 0xE4C8
-	Size: 0x59
+	Size: 0x5A
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_9faf5035()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	thread [[ level.var_d90687be ]]->function_a1c7821d(0);
+	thread [[ level.var_d90687be ]]->arena_margwa_spawning(0);
+	if(level.var_435967f3 < level.var_e10b491b)
+	{
+		function_2ed620e8(0);
+	}
+	wait(45);
 }
 
 /*
@@ -4468,15 +4904,45 @@ function function_6de6b768()
 	Namespace: zm_genesis_arena
 	Checksum: 0xB8E228EB
 	Offset: 0xF0A0
-	Size: 0x33F
+	Size: 0x340
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_a295f22c()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level endon(#"final_boss_defeated");
+	level.var_5b08e991 clearanim("ai_zm_dlc4_shadowman_idle", 0);
+	level.var_5b08e991 animation::play("ai_zm_dlc4_shadowman_attack_aoe_charge_intro", undefined, undefined, 1);
+	level.var_5b08e991 animation::stop();
+	level thread function_7b82ff07(5);
+	level.var_5b08e991 clientfield::set("shadowman_fx", 4);
+	level.var_5b08e991 clearanim("ai_zm_dlc4_shadowman_attack_aoe_charge_intro", 0);
+	level.var_5b08e991 thread animation::play("ai_zm_dlc4_shadowman_attack_aoe_charge_loop", undefined, undefined, 1);
+	wait(1);
+	level.var_5b08e991 animation::stop();
+	level.var_5b08e991 clientfield::set("shadowman_fx", 5);
+	level thread function_7b82ff07(6);
+	level.var_5b08e991 stoploopsound(0.1);
+	level.var_5b08e991 playsound("zmb_shadowman_spell_cast");
+	level.var_5b08e991 clearanim("ai_zm_dlc4_shadowman_attack_aoe_charge_loop", 0);
+	level.var_5b08e991 animation::play("ai_zm_dlc4_shadowman_attack_aoe_charge_deploy", undefined, undefined, 1);
+	level.var_5b08e991 clientfield::set("shadowman_fx", 6);
+	level.var_5b08e991 clearanim("ai_zm_dlc4_shadowman_attack_aoe_charge_deploy", 0);
+	level.var_5b08e991 thread animation::play("ai_zm_dlc4_shadowman_idle", undefined, undefined, 1);
+	level clientfield::set("sophia_state", 2);
+	if(level.var_359cfe42 < level.var_b9b689ce)
+	{
+		var_bd2592aa = randomfloatrange(0, 1);
+		if(var_bd2592aa < 0.25 && level.var_435967f3 < level.var_e10b491b)
+		{
+			function_47e5fca7();
+		}
+		else if(level.var_beccbadb < level.var_c4133b63)
+		{
+			function_67a2532f();
+		}
+	}
+	thread [[ level.var_d90687be ]]->function_a1c7821d(0);
 }
 
 /*
@@ -4589,15 +5055,17 @@ function function_284b1884(s_target, var_685eb707)
 	Namespace: zm_genesis_arena
 	Checksum: 0xA3233BFF
 	Offset: 0xF718
-	Size: 0x83
+	Size: 0x84
 	Parameters: 1
-	Flags: None
+	Flags: Linked
 */
-function function_60c23a57()
+function function_60c23a57(n_element_index)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	level clientfield::set("circle_challenge_identity", n_element_index);
+	func_challenge = level.var_43e34f20[n_element_index];
+	level thread [[func_challenge]](n_element_index, 0, 1, 0);
+	level.var_cbc0c05a = n_element_index;
+	thread [[ level.var_d90687be ]]->arena_margwa_spawning(n_element_index);
 }
 
 /*
@@ -4742,15 +5210,17 @@ function function_83144009()
 	Namespace: zm_genesis_arena
 	Checksum: 0x9C3F5153
 	Offset: 0xFC50
-	Size: 0x7B
+	Size: 0x7C
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_2de2733c()
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	n_element_index = level clientfield::get("circle_challenge_identity");
+	level notify(#"arena_challenge_ended");
+	func_cleanup = level.var_5afa678d[n_element_index];
+	level [[func_cleanup]]();
+	thread [[ level.var_d90687be ]]->function_a1c7821d(0);
 }
 
 /*

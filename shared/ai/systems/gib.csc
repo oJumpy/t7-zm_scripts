@@ -900,18 +900,48 @@ function ClientEntGibRightLeg(localClientNum, entity)
 	Namespace: GibClientUtils
 	Checksum: 0x6E4C48B6
 	Offset: 0x2480
-	Size: 0x377
+	Size: 0x378
 	Parameters: 2
 	Flags: None
 */
-function CreateScriptModelOfEntity()
+function CreateScriptModelOfEntity(localclientnum, entity)
 {
-System.Exception: Unexpected non-stack operation within jump expression
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‪⁮⁮‪‪‭‎‎‍⁪⁪⁭⁮‎⁪​‎‎⁪‏⁭‪⁬⁫‏‍​‎‬‏‏​​⁫‫⁫‭‎‭⁯‮(ScriptOp )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.​‮‍‬⁯⁭‍⁫‌‭‎⁫‪⁮‏‏⁯⁫‏‏‮⁫⁪‫‪⁪⁭⁯‮⁯‭⁯‫⁯‎‏‍‌⁫‪‮(ScriptOp , ⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‬‪‎⁭⁭⁮‎⁮⁭⁯‭‍⁯⁯⁪⁬‪‎⁪⁮‎⁭‬‪​‍‭⁪‮‪​‮‪⁯‪⁮⁬‪‮‏‮(Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‫⁯⁪​‍⁭​⁫‫⁯‮​‍‬‮‌‪‪‎‫⁫‎‭‫⁪‫⁪⁬‪‍⁮‏‌⁪​‎‎⁯‮‭‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	clone = spawn(localclientnum, entity.origin, "script_model");
+	clone.angles = entity.angles;
+	_clonegibdata(localclientnum, entity, clone);
+	gibstate = _getgibbedstate(localclientnum, clone);
+	if(!util::is_mature() || util::is_gib_restricted_build())
+	{
+		gibstate = 0;
+	}
+	if(!_getgibbedstate(localclientnum, entity) < 16)
+	{
+		clone setmodel(_getgibbedtorsomodel(localclientnum, entity));
+		clone attach(_getgibbedlegmodel(localclientnum, entity), "");
+	}
+	else
+	{
+		clone setmodel(entity.model);
+	}
+	if(gibstate & 8)
+	{
+		if(isdefined((isdefined(clone.gib_data) ? clone.gib_data.torsodmg5 : clone.torsodmg5)))
+		{
+			clone attach((isdefined(clone.gib_data) ? clone.gib_data.torsodmg5 : clone.torsodmg5), "");
+		}
+	}
+	else
+	{
+		if(isdefined((isdefined(clone.gib_data) ? clone.gib_data.head : clone.head)))
+		{
+			clone attach((isdefined(clone.gib_data) ? clone.gib_data.head : clone.head), "");
+		}
+		if(!gibstate & 4 && isdefined((isdefined(clone.gib_data) ? clone.gib_data.hatmodel : clone.hatmodel)))
+		{
+			clone attach((isdefined(clone.gib_data) ? clone.gib_data.hatmodel : clone.hatmodel), "");
+		}
+	}
+	return clone;
 }
 
 /*

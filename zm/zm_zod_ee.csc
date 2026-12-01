@@ -1068,15 +1068,18 @@ function function_267f859f(localClientNum, fx_id, b_on, b_is_ent, str_tag)
 	Namespace: zm_zod_ee
 	Checksum: 0x53CB2FE4
 	Offset: 0x53A0
-	Size: 0x97
+	Size: 0x98
 	Parameters: 7
-	Flags: None
+	Flags: Linked
 */
-function near_apothigod_active()
+function near_apothigod_active(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	if(!isdefined(level.var_76ed0403))
+	{
+		level.var_76ed0403 = new capothigod();
+		[[ level.var_76ed0403 ]]->init(localclientnum, self, 1);
+	}
+	thread [[ level.var_76ed0403 ]]->function_66844d0d(localclientnum, newval);
 }
 
 /*
@@ -1084,15 +1087,18 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_zod_ee
 	Checksum: 0x768A8B63
 	Offset: 0x5440
-	Size: 0x97
+	Size: 0x98
 	Parameters: 7
-	Flags: None
+	Flags: Linked
 */
-function far_apothigod_active()
+function far_apothigod_active(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	if(!isdefined(level.var_d566da8c))
+	{
+		level.var_d566da8c = new capothigod();
+		[[ level.var_d566da8c ]]->init(localclientnum, self, 0);
+	}
+	thread [[ level.var_d566da8c ]]->function_66844d0d(localclientnum, newval);
 }
 
 /*
@@ -1100,15 +1106,13 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_zod_ee
 	Checksum: 0x368CDF31
 	Offset: 0x54E0
-	Size: 0x53
+	Size: 0x54
 	Parameters: 7
 	Flags: None
 */
-function far_apothigod_roar()
+function far_apothigod_roar(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	thread [[ level.var_d566da8c ]]->function_2de612ff(localclientnum, self);
 }
 
 /*
@@ -1116,15 +1120,13 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_zod_ee
 	Checksum: 0x76BB163B
 	Offset: 0x5540
-	Size: 0x53
+	Size: 0x54
 	Parameters: 7
 	Flags: None
 */
-function near_apothigod_roar()
+function near_apothigod_roar(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	thread [[ level.var_76ed0403 ]]->function_2de612ff(localclientnum, self);
 }
 
 /*
@@ -1132,16 +1134,15 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: zm_zod_ee
 	Checksum: 0x81DA6929
 	Offset: 0x55A0
-	Size: 0x53
+	Size: 0x54
 	Parameters: 7
-	Flags: None
+	Flags: Linked
 */
-function apothigod_death()
+function apothigod_death(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	thread [[ level.var_76ed0403 ]]->function_839ff35f(localclientnum, self);
 }
+
 
 #namespace capothigod;
 

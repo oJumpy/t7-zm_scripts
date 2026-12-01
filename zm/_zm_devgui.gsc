@@ -3387,20 +3387,46 @@ function zombie_devgui_kill()
 	Namespace: zm_devgui
 	Checksum: 0xBE8D35A7
 	Offset: 0x7F88
-	Size: 0x1ED
+	Size: 0x1EE
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function zombie_devgui_toggle_ammo()
 {
-System.InvalidOperationException: Stack empty.
-   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
-   at System.Collections.Generic.Stack`1.Pop()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‪⁮⁮‪‪‭‎‎‍⁪⁪⁭⁮‎⁪​‎‎⁪‏⁭‪⁬⁫‏‍​‎‬‏‏​​⁫‫⁫‭‎‭⁯‮(ScriptOp )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.​‮‍‬⁯⁭‍⁫‌‭‎⁫‪⁮‏‏⁯⁫‏‏‮⁫⁪‫‪⁪⁭⁯‮⁯‭⁯‫⁯‎‏‍‌⁫‪‮(ScriptOp , ⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	/#
+		assert(isdefined(self));
+		assert(isplayer(self));
+		assert(isalive(self));
+
+		self notify(#"devgui_toggle_ammo");
+		self endon(#"devgui_toggle_ammo");
+		self.ammo4evah = !(isdefined(self.ammo4evah) && self.ammo4evah);
+		while(isdefined(self) && self.ammo4evah)
+		{
+			if(!(isdefined(self.is_drinking) && self.is_drinking))
+			{
+				weapon = self getcurrentweapon();
+				if(weapon != level.weaponnone)
+				{
+					self setweaponoverheating(0, 0);
+					max = weapon.maxammo;
+					if(isdefined(max))
+					{
+						self setweaponammostock(weapon, max);
+					}
+					if(isdefined(self zm_utility::get_player_tactical_grenade()))
+					{
+						self givemaxammo(self zm_utility::get_player_tactical_grenade());
+					}
+					if(isdefined(self zm_utility::get_player_lethal_grenade()))
+					{
+						self givemaxammo(self zm_utility::get_player_lethal_grenade());
+					}
+				}
+			}
+			wait(1);
+		}
+	#/
 }
 
 /*

@@ -1594,17 +1594,49 @@ function function_cf63e7c4(var_d3a0e40c)
 	Namespace: zm_genesis_ee_quest
 	Checksum: 0x8AF222F
 	Offset: 0x6100
-	Size: 0x24B
+	Size: 0x24C
 	Parameters: 0
-	Flags: None
+	Flags: Linked
 */
 function function_1b0994cb()
 {
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-Parameter name: index
-   at System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.⁪‏⁭‬‍‬‬⁯‌​‬⁫⁭‮⁬‭​‮⁬​⁫‌‪‬⁫‏⁬‍⁬‪‍​‌‍⁬‍‮⁮‪‎‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	/#
+		if(level flag::get(""))
+		{
+			return;
+		}
+	#/
+	level waittill(#"hash_78e9c51c");
+	level flag::clear("arena_timer");
+	level thread zm_genesis_arena::function_ae8e44d6();
+	s_unitrigger = self zm_unitrigger::create_unitrigger("", 100);
+	while(true)
+	{
+		self waittill(#"trigger_activated", e_player);
+		level notify(#"hash_6760e3ae");
+		level clientfield::set("arena_timeout_warning", 0);
+		level flag::set("book_runes_in_progress");
+		function_69f6c616();
+		zm_unitrigger::unregister_unitrigger(s_unitrigger);
+		self function_d3e3222b();
+		s_unitrigger = self zm_unitrigger::create_unitrigger("", 100);
+		self function_8f77d210();
+		level flag::clear("book_runes_in_progress");
+		if(level flag::get("book_runes_success"))
+		{
+			break;
+		}
+		else
+		{
+			thread [[ level.var_d90687be ]]->function_b4aac082();
+			e_player thread function_54e04357();
+			level waittill(#"start_of_round");
+			level flag::clear("book_runes_failed");
+		}
+		level waittill(#"hash_78e9c51c");
+		level thread zm_genesis_arena::function_32419cfe();
+	}
+	zm_unitrigger::unregister_unitrigger(s_unitrigger);
 }
 
 /*

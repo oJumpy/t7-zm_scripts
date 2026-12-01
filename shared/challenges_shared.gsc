@@ -1209,18 +1209,52 @@ function watchForRapidDestroy(weapon)
 	Namespace: challenges
 	Checksum: 0xEB6F723B
 	Offset: 0x3738
-	Size: 0x241
+	Size: 0x242
 	Parameters: 2
 	Flags: None
 */
-function capturedObjective()
+function capturedObjective(capturetime, objective)
 {
-System.Exception: Unexpected non-stack operation within jump expression
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‪⁮⁮‪‪‭‎‎‍⁪⁪⁭⁮‎⁪​‎‎⁪‏⁭‪⁬⁫‏‍​‎‬‏‏​​⁫‫⁫‭‎‭⁯‮(ScriptOp )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.​‮‍‬⁯⁭‍⁫‌‭‎⁫‪⁮‏‏⁯⁫‏‏‮⁫⁪‫‪⁪⁭⁯‮⁯‭⁯‫⁯‎‏‍‌⁫‪‮(ScriptOp , ⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‬‪‎⁭⁭⁮‎⁮⁭⁯‭‍⁯⁯⁪⁬‪‎⁪⁮‎⁭‬‪​‍‭⁪‮‪​‮‪⁯‪⁮⁬‪‮‏‮(Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‫⁯⁪​‍⁭​⁫‫⁯‮​‍‬‮‌‪‪‎‫⁫‎‭‫⁪‫⁪⁬‪‍⁮‏‌⁪​‎‎⁯‮‭‮()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	if(isdefined(self.smokegrenadetime) && isdefined(self.smokegrenadeposition))
+	{
+		if((self.smokegrenadetime + 14000) > capturetime)
+		{
+			distsq = distancesquared(self.smokegrenadeposition, self.origin);
+			if(distsq < 57600)
+			{
+				if(self util::is_item_purchased("willy_pete"))
+				{
+					self addplayerstat("capture_objective_in_smoke", 1);
+				}
+				self addweaponstat(getweapon("willy_pete"), "CombatRecordStat", 1);
+			}
+		}
+	}
+	else
+	{
+		if(isdefined(level.capturedobjectivefunction))
+		{
+			self [[level.capturedobjectivefunction]]();
+		}
+		heroabilitywasactiverecently = isdefined(self.heroabilityactive) || (isdefined(self.heroabilitydectivatetime) && self.heroabilitydectivatetime > (gettime() - 3000));
+		if(heroabilitywasactiverecently && isdefined(self.heroability) && self.heroability.name == "gadget_camo")
+		{
+			scoreevents::processscoreevent("optic_camo_capture_objective", self);
+		}
+		if(isdefined(objective))
+		{
+			if(self.challenge_objectivedefensive === objective)
+			{
+				if((isdefined(self.challenge_objectivedefensivekillcount) ? self.challenge_objectivedefensivekillcount : 0) > 0 && ((isdefined(self.recentkillcount) ? self.recentkillcount : 0) > 2 || self.challenge_objectivedefensivetriplekillmedalorbetterearned === 1))
+				{
+					self addplayerstat("triple_kill_defenders_and_capture", 1);
+				}
+				self.challenge_objectivedefensivekillcount = 0;
+				self.challenge_objectivedefensive = undefined;
+				self.challenge_objectivedefensivetriplekillmedalorbetterearned = undefined;
+			}
+		}
+	}
 }
 
 /*

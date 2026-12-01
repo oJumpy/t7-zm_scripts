@@ -731,15 +731,122 @@ function init()
 	Namespace: doors
 	Checksum: 0xD682492C
 	Offset: 0x1FB8
-	Size: 0x767
+	Size: 0x768
 	Parameters: 2
-	Flags: None
+	Flags: Linked
 */
-function setup_door_scriptbundle()
+function setup_door_scriptbundle(s_door_bundle, s_door_instance)
 {
-System.Exception: Function contains invalid OpCode.
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	c_door = new cdoor();
+	c_door flag::init("locked", 0);
+	c_door flag::init("open", 0);
+	c_door flag::init("animating", 0);
+	c_door.m_s_bundle = s_door_bundle;
+	c_door.m_str_targetname = s_door_instance.targetname;
+	c_door.m_str_target = s_door_instance.target;
+	c_door.m_str_script_flag = s_door_instance.script_flag;
+	if(c_door.m_s_bundle.door_unlock_method == "key")
+	{
+		if(isdefined(c_door.m_s_bundle.door_key_model))
+		{
+			level.door_key_model = c_door.m_s_bundle.door_key_model;
+		}
+		if(isdefined(c_door.m_s_bundle.door_key_icon))
+		{
+			level.door_key_icon = c_door.m_s_bundle.door_key_icon;
+		}
+		if(isdefined(c_door.m_s_bundle.door_key_fx))
+		{
+			level.door_key_fx = c_door.m_s_bundle.door_key_fx;
+		}
+	}
+	if(c_door.m_s_bundle.door_unlock_method == "hack" && (!(isdefined(level.door_hack_precached) && level.door_hack_precached)))
+	{
+		level.door_hack_precached = 1;
+	}
+	str_door_xmodel = c_door.m_s_bundle.model;
+	if(isdefined(c_door.m_s_bundle.door_triggeroffsetx))
+	{
+		n_xoffset = c_door.m_s_bundle.door_triggeroffsetx;
+	}
+	else
+	{
+		n_xoffset = 0;
+	}
+	if(isdefined(c_door.m_s_bundle.door_triggeroffsety))
+	{
+		n_yoffset = c_door.m_s_bundle.door_triggeroffsety;
+	}
+	else
+	{
+		n_yoffset = 0;
+	}
+	if(isdefined(c_door.m_s_bundle.door_triggeroffsetz))
+	{
+		n_zoffset = c_door.m_s_bundle.door_triggeroffsetz;
+	}
+	else
+	{
+		n_zoffset = 0;
+	}
+	v_trigger_offset = (n_xoffset, n_yoffset, n_zoffset);
+	c_door.m_s_bundle.v_trigger_offset = v_trigger_offset;
+	n_trigger_radius = c_door.m_s_bundle.door_trigger_radius;
+	if(isdefined(c_door.m_s_bundle.door_slide_horizontal) && c_door.m_s_bundle.door_slide_horizontal)
+	{
+		n_slide_up = 0;
+	}
+	else
+	{
+		n_slide_up = 1;
+	}
+	n_open_time = c_door.m_s_bundle.door_open_time;
+	n_slide_amount = c_door.m_s_bundle.door_slide_open_units;
+	if(!isdefined(c_door.m_s_bundle.door_swing_angle))
+	{
+		c_door.m_s_bundle.door_swing_angle = 0;
+	}
+	if(isdefined(c_door.m_s_bundle.door_closes) && c_door.m_s_bundle.door_closes)
+	{
+		n_door_closes = 1;
+	}
+	else
+	{
+		n_door_closes = 0;
+	}
+	if(isdefined(c_door.m_s_bundle.door_connect_paths) && c_door.m_s_bundle.door_connect_paths)
+	{
+		n_door_connect_paths = 1;
+	}
+	else
+	{
+		n_door_connect_paths = 0;
+	}
+	if(isdefined(c_door.m_s_bundle.door_start_open) && c_door.m_s_bundle.door_start_open)
+	{
+		c_door flag::set("open");
+	}
+	if(isdefined(c_door.m_str_script_flag))
+	{
+		a_flags = strtok(c_door.m_str_script_flag, ",");
+		foreach(str_flag in a_flags)
+		{
+			level flag::init(str_flag);
+		}
+	}
+	[[ c_door ]]->init_xmodel(str_door_xmodel, n_door_connect_paths, s_door_instance.origin, s_door_instance.angles);
+	[[ c_door ]]->init_trigger(v_trigger_offset, n_trigger_radius, c_door.m_s_bundle);
+	[[ c_door ]]->init_hint_trigger();
+	thread [[ c_door ]]->run_lock_fx();
+	[[ c_door ]]->init_movement(n_slide_up, n_slide_amount);
+	if(!isdefined(c_door.m_s_bundle.door_open_time))
+	{
+		c_door.m_s_bundle.door_open_time = 0.4;
+	}
+	[[ c_door ]]->set_door_paths(n_door_connect_paths);
+	c_door.m_s_bundle.b_loop_sound = isdefined(c_door.m_s_bundle.door_loop_sound) && c_door.m_s_bundle.door_loop_sound != "";
+	level thread door_update(c_door);
+	return c_door;
 }
 
 /*
@@ -747,19 +854,74 @@ System.Exception: Function contains invalid OpCode.
 	Namespace: doors
 	Checksum: 0x8243F2C9
 	Offset: 0x2728
-	Size: 0x3C7
+	Size: 0x3C8
 	Parameters: 1
-	Flags: None
+	Flags: Linked
 */
-function door_open_update()
+function door_open_update(c_door)
 {
-System.InvalidOperationException: Stack empty.
-   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
-   at System.Collections.Generic.Stack`1.Pop()
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‪⁮⁮‪‪‭‎‎‍⁪⁪⁭⁮‎⁪​‎‎⁪‏⁭‪⁬⁫‏‍​‎‬‏‏​​⁫‫⁫‭‎‭⁯‮(ScriptOp )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.​‮‍‬⁯⁭‍⁫‌‭‎⁫‪⁮‏‏⁯⁫‏‏‮⁫⁪‫‪⁪⁭⁯‮⁯‭⁯‫⁯‎‏‍‌⁫‪‮(ScriptOp , ⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮.‌‏‪‍⁫‮⁮‫‍‬⁯⁮⁮‏‬‪‎‎‍⁪‮⁪‬‬⁪⁭‮‫‭⁮‮‫‭‫‏‭‫‪⁪‪‮(⁯‪‪‏⁮‮‎‏‏⁯‍⁬‮⁭‮‏‫‬‌‌‏​⁬‫⁯⁬‮‮⁫⁬‍‫⁮⁫‬⁪⁮‮⁭‌‮ , Int32 )
-   at ‍​⁯‮⁪‍‪⁫⁮‎‫⁬‌⁭⁪​‫‬‫​​‌⁬‏‮⁫‪​‪⁫⁭⁮‫​⁮‍‭‌‬‎‮..ctor(ScriptExport , ScriptBase )
+	str_unlock_method = "default";
+	if(isdefined(c_door.m_s_bundle.door_unlock_method))
+	{
+		str_unlock_method = c_door.m_s_bundle.door_unlock_method;
+	}
+	b_auto_close = isdefined(c_door.m_s_bundle.door_closes) && c_door.m_s_bundle.door_closes && (!(isdefined(c_door.m_s_bundle.door_use_trigger) && c_door.m_s_bundle.door_use_trigger));
+	b_hold_open = isdefined(c_door.m_s_bundle.door_use_hold) && c_door.m_s_bundle.door_use_hold;
+	b_manual_close = isdefined(c_door.m_s_bundle.door_use_trigger) && c_door.m_s_bundle.door_use_trigger && (isdefined(c_door.m_s_bundle.door_closes) && c_door.m_s_bundle.door_closes);
+	while(true)
+	{
+		c_door.m_e_trigger waittill(#"trigger", e_who);
+		c_door.m_e_trigger_player = e_who;
+		if(!c_door flag::get("open"))
+		{
+			if(!c_door flag::get("locked"))
+			{
+				if(b_hold_open || b_auto_close)
+				{
+					[[ c_door ]]->open();
+					if(b_hold_open)
+					{
+						e_who player_freeze_in_place(1);
+						e_who disableweapons();
+						e_who disableoffhandweapons();
+					}
+					door_wait_until_clear(c_door, e_who);
+					[[ c_door ]]->close();
+					if(b_hold_open)
+					{
+						wait(0.05);
+						c_door flag::wait_till_clear("animating");
+						e_who player_freeze_in_place(0);
+						e_who enableweapons();
+						e_who enableoffhandweapons();
+					}
+				}
+				else
+				{
+					if(str_unlock_method == "key")
+					{
+						if(e_who player_has_key("door"))
+						{
+							e_who player_take_key("door");
+							[[ c_door ]]->open();
+						}
+						else
+						{
+							iprintlnbold("You need a key.");
+						}
+					}
+					else
+					{
+						[[ c_door ]]->open();
+					}
+				}
+			}
+		}
+		else if(b_manual_close)
+		{
+			[[ c_door ]]->close();
+		}
+	}
 }
 
 /*
